@@ -122,7 +122,8 @@ describe('the board during the plan', () => {
   })
 
   test('the year to date is written in full sats, not rounded to millions', () => {
-    // Arrange: targets so far = 360,000 + 436,000 + 528,000 × 14 / 28 = 1,060,000
+    // Arrange: actual = 100,000 + 49,433 (the snapshot has no December fee);
+    // targets so far = 360,000 + 436,000 + 528,000 × 14 / 28 = 1,060,000
     const documents = withDevFees([
       ['2027-01', 100_000, 1],
       ['2027-02', 49_433, 1],
@@ -135,7 +136,7 @@ describe('the board during the plan', () => {
 
     // Assert
     const fact = screen.getByText('Acumulado del plan').parentElement!
-    expect(fact.textContent).toMatch(/\d de 1\.060\.000 sats/)
+    expect(fact.textContent).toContain('149.433 de 1.060.000 sats')
     expect(fact.textContent).not.toMatch(/ M/)
   })
 
