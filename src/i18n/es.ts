@@ -70,7 +70,7 @@ export const es: Strings = {
   growthNeeded: (pct) => `necesario ${pct}`,
   requiredRate: 'Ritmo necesario desde hoy',
   accumulated: 'Acumulado del plan',
-  accumulatedOf: (a, t) => `${a} de ${t}`,
+  accumulatedOf: (a, t) => `${a} de ${t} sats`,
   accumulatedAnnual: (annual) => `Meta del año: ${annual} sats`,
   accumulatedMissing: (months) => `Sin datos de ${months}: la suma es un mínimo.`,
   reviewBanner: 'Dos meses seguidos bajo el piso: el plan debe revisarse',

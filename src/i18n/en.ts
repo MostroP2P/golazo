@@ -68,7 +68,7 @@ export const en: Strings = {
   growthNeeded: (pct) => `needed ${pct}`,
   requiredRate: 'Required pace from now',
   accumulated: 'Plan total so far',
-  accumulatedOf: (a, target) => `${a} of ${target}`,
+  accumulatedOf: (a, target) => `${a} of ${target} sats`,
   accumulatedAnnual: (annual) => `Year target: ${annual} sats`,
   accumulatedMissing: (months) => `No data for ${months}: the total is a lower bound.`,
   reviewBanner: 'Two months in a row below the floor: the plan must be reviewed',
