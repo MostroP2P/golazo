@@ -121,6 +121,24 @@ describe('the board during the plan', () => {
     expect(screen.getByText(/Cobertura parcial de pagos: 90,0 %/)).toBeTruthy()
   })
 
+  test('the year to date is written in full sats, not rounded to millions', () => {
+    // Arrange: targets so far = 360,000 + 436,000 + 528,000 × 14 / 28 = 1,060,000
+    const documents = withDevFees([
+      ['2027-01', 100_000, 1],
+      ['2027-02', 49_433, 1],
+    ])
+
+    // Act
+    render(
+      <Tablero app={appView({ now: Date.parse('2027-02-15T00:00:00Z'), documents })} />,
+    )
+
+    // Assert
+    const fact = screen.getByText('Acumulado del plan').parentElement!
+    expect(fact.textContent).toMatch(/\d de 1\.060\.000 sats/)
+    expect(fact.textContent).not.toMatch(/ M/)
+  })
+
   test('an unverified series shows why and no figure', () => {
     const documents = withDevFees([], {
       'series:dev-fees:monthly:2027': { status: 'unverified', reason: 'hash' },
