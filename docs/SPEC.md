@@ -385,7 +385,8 @@ Golazo answers four questions in under 10 seconds: **Are we green, yellow or red
 | 512,400 sats accumulated in 25.3 of 28 days  | Growth vs Jan: +18.9%           |
 | Projection: 567,100 sats · ≈ 380 USD         |   (required +21.2%)             |
 | Target 528,000 sats or 315 USD · floor 444,000 | Required pace from today: +23%|
-| [===========================|=====>      ]   | Year to date: 1.32 M of 1.32 M  |
+| [===========================|=====>      ]   | Year to date: 1,321,600 of      |
+|                                              |   1,320,000 sats                |
 | Progress from base to final target: 10.1%    | Final target: 1,772 USD of today|
 +----------------------------------------------+---------------------------------+
 | Orders/day     | Completion    | Average ticket         | Active nodes         |

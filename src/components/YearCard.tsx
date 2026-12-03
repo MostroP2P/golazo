@@ -2,12 +2,7 @@
 import { t } from '~/i18n'
 import type { Board } from '~/model/board'
 import { REQUIRED_GROWTH } from '~/model/indicators'
-import {
-  formatChange,
-  formatMillions,
-  formatMonthShort,
-  formatSats,
-} from '~/model/format'
+import { formatChange, formatMonthShort, formatSats } from '~/model/format'
 
 export function YearCard({ board }: { readonly board: Board }) {
   const year = board.year
@@ -48,7 +43,7 @@ export function YearCard({ board }: { readonly board: Board }) {
           <dt>{t.accumulated}</dt>
           {board.stage === 'before' ? (
             <dd>
-              {formatMillions(0)}
+              {formatSats(0)} sats
               <span class="fact__note">{t.planStartsOn}</span>
               <span class="fact__note">
                 {t.accumulatedAnnual(formatSats(acc.annual))}
@@ -56,7 +51,7 @@ export function YearCard({ board }: { readonly board: Board }) {
             </dd>
           ) : (
             <dd>
-              {t.accumulatedOf(formatMillions(acc.actual), formatMillions(acc.target))}
+              {t.accumulatedOf(formatSats(acc.actual), formatSats(acc.target))}
               <span class="fact__note">
                 {t.accumulatedAnnual(formatSats(acc.annual))}
               </span>
