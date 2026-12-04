@@ -136,8 +136,41 @@ describe('the board during the plan', () => {
 
     // Assert
     const fact = screen.getByText('Acumulado del plan').parentElement!
-    expect(fact.textContent).toContain('149.433 de 1.060.000 sats')
+    expect(fact.textContent).toContain('149.433 sats')
+    expect(fact.textContent).toContain('Meta a la fecha: 1.060.000 sats')
     expect(fact.textContent).not.toMatch(/ M/)
+  })
+
+  test('the year to date says how far behind the target so far it is, in words', () => {
+    // Arrange: 149,433 against 1,060,000 so far
+    const documents = withDevFees([
+      ['2027-01', 100_000, 1],
+      ['2027-02', 49_433, 1],
+    ])
+
+    // Act
+    render(
+      <Tablero app={appView({ now: Date.parse('2027-02-15T00:00:00Z'), documents })} />,
+    )
+
+    // Assert
+    const fact = screen.getByText('Acumulado del plan').parentElement!
+    expect(fact.textContent).toContain('910.567 sats por detrás')
+    expect(fact.textContent).toContain('Meta del año: 15.309.000 sats · 1,0 % logrado')
+  })
+
+  test('the year to date says how far ahead of the target so far it is, in words', () => {
+    // Arrange: 500,000 against 360,000 + 436,000 × 9 / 31 = 486,580.6 so far
+    const documents = withDevFees([['2027-01', 500_000, 1]])
+
+    // Act
+    render(
+      <Tablero app={appView({ now: Date.parse('2027-01-10T00:00:00Z'), documents })} />,
+    )
+
+    // Assert
+    const fact = screen.getByText('Acumulado del plan').parentElement!
+    expect(fact.textContent).toContain('13.419 sats por delante')
   })
 
   test('an unverified series shows why and no figure', () => {
