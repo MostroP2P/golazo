@@ -2,7 +2,14 @@
 import { t } from '~/i18n'
 import type { Board } from '~/model/board'
 import { REQUIRED_GROWTH } from '~/model/indicators'
-import { formatChange, formatMonthShort, formatPercent, formatSats } from '~/model/format'
+import {
+  formatChange,
+  formatMonthShort,
+  formatPercent,
+  formatPercentFloor,
+  formatSats,
+  formatSatsFloor,
+} from '~/model/format'
 
 /** Ahead or behind the target so far, in words and with its own icon, never colour alone. */
 function Gap({
@@ -13,7 +20,8 @@ function Gap({
   readonly isLowerBound: boolean
 }) {
   const ahead = gap >= 0
-  const sats = formatSats(Math.abs(gap))
+  // Being ahead with a month missing is a minimum: round it down, never up.
+  const sats = isLowerBound ? formatSatsFloor(gap) : formatSats(Math.abs(gap))
   const text = ahead ? t.accumulatedAhead(sats) : t.accumulatedBehind(sats)
   return (
     <span class={`fact__gap ${ahead ? 'good' : 'bad'}`}>
@@ -81,7 +89,7 @@ export function YearCard({ board }: { readonly board: Board }) {
                 {t.accumulatedShare(
                   formatSats(acc.annual),
                   acc.isLowerBound
-                    ? t.atLeast(formatPercent(acc.share))
+                    ? t.atLeast(formatPercentFloor(acc.share))
                     : formatPercent(acc.share),
                 )}
               </span>
