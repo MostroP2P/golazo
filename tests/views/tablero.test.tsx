@@ -136,7 +136,7 @@ describe('the board during the plan', () => {
     // Assert
     const fact = screen.getByText('Acumulado del plan').parentElement!
     expect(fact.textContent).toContain('149.433 sats')
-    expect(fact.textContent).toContain('Meta a la fecha: 1.060.000 sats')
+    expect(fact.textContent).toContain('Meta a hoy (al ritmo del plan): 1.060.000 sats')
     expect(fact.textContent).not.toMatch(/ M/)
   })
 
@@ -156,7 +156,7 @@ describe('the board during the plan', () => {
 
     // Assert
     const fact = screen.getByText('Acumulado del plan').parentElement!
-    expect(fact.textContent).toContain('128.000 sats por detrás')
+    expect(fact.textContent).toContain('128.000 sats por detrás del ritmo')
     expect(fact.textContent).toContain('Meta del año: 15.309.000 sats · 2,9 % logrado')
   })
 
@@ -190,7 +190,7 @@ describe('the board during the plan', () => {
 
     // Assert
     const fact = screen.getByText('Acumulado del plan').parentElement!
-    expect(fact.textContent).toContain('al menos 13.419 sats por delante')
+    expect(fact.textContent).toContain('al menos 13.419 sats por delante del ritmo')
   })
 
   test('an unverified series shows why and no figure', () => {
