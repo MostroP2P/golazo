@@ -6,6 +6,8 @@ import { annualGeometry, type Frame } from '~/charts/annual'
 import { formatMillions, formatMonthShort, formatSats } from '~/model/format'
 
 const FRAME: Frame = { width: 760, height: 330, top: 24, right: 12, bottom: 44, left: 54 }
+/** "today" sits two text lines below "plan starts", on the other side of its line. */
+const TODAY_DROP = 22
 
 export function AnnualChart({
   board,
@@ -51,7 +53,12 @@ export function AnnualChart({
           y1={FRAME.top - 8}
           y2={g.baseline}
         />
-        <text class="marker-label" x={g.planX + 6} y={FRAME.top - 10}>
+        <text
+          class="marker-label"
+          x={g.planLabelAnchor === 'end' ? g.planX - 6 : g.planX + 6}
+          y={FRAME.top - 10}
+          text-anchor={g.planLabelAnchor}
+        >
           {t.planStarts}
         </text>
         {g.todayX !== null ? (
@@ -60,15 +67,15 @@ export function AnnualChart({
               class="marker"
               x1={g.todayX}
               x2={g.todayX}
-              y1={FRAME.top + 10}
+              y1={FRAME.top + TODAY_DROP + 6}
               y2={g.baseline}
               opacity="0.5"
             />
             <text
               class="marker-label"
-              x={g.todayX}
-              y={FRAME.top + 4}
-              text-anchor="middle"
+              x={g.todayX + 6}
+              y={FRAME.top + TODAY_DROP}
+              text-anchor="start"
             >
               {t.today}
             </text>

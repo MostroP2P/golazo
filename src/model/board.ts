@@ -3,7 +3,15 @@
  * shows, the year's indicators and the pace of the month in course.
  */
 import type { Plan } from '~/plan/types'
-import { addMonths, DAY_MS, daysInMonth, daysOf, monthOf, monthStart } from './calendar'
+import {
+  addMonths,
+  DAY_MS,
+  daysElapsed,
+  daysInMonth,
+  daysOf,
+  monthOf,
+  monthStart,
+} from './calendar'
 import {
   accumulated,
   closedOnTarget,
@@ -55,6 +63,8 @@ export type Board = {
   readonly stage: Stage
   readonly rows: readonly MonthRow[]
   readonly current: MonthRow
+  /** How much of the card's month the archive covers, from 0 to 1. */
+  readonly elapsed: number
   /** The plan month number of the card, 0 before the plan. */
   readonly n: number
   readonly year: YearSummary
@@ -156,6 +166,10 @@ export function buildBoard(input: BoardInput): Board {
     stage,
     rows,
     current,
+    elapsed: Math.min(
+      1,
+      Math.max(0, daysElapsed(current.month, now) / daysInMonth(current.month)),
+    ),
     n: current.target?.n ?? 0,
     year: yearSummary(input, rows, current),
     activeNodes: metricValue(input.source('summary:30d'), 'summary.active_instances'),
