@@ -47,6 +47,8 @@ export type AnnualGeometry = {
   readonly pisoPath: string
   readonly ticks: readonly { y: number; value: number }[]
   readonly planX: number
+  /** Left of the line when months precede it, so it never runs into "today". */
+  readonly planLabelAnchor: 'start' | 'end'
   readonly todayX: number | null
   readonly baseline: number
 }
@@ -121,7 +123,12 @@ export function annualGeometry(board: Board, plan: Plan, frame: Frame): AnnualGe
     pisoPath: linePath(piso),
     ticks: ticks.map((value) => ({ value, y: y(value) })),
     planX: frame.left + slot * Math.max(0, firstPlan),
-    todayX: board.stage === 'after' || currentIndex < 0 ? null : xOf(currentIndex),
+    planLabelAnchor: firstPlan > 0 ? 'end' : 'start',
+    // On the day itself: the month's slot spans it from its first to its last day.
+    todayX:
+      board.stage === 'after' || currentIndex < 0
+        ? null
+        : frame.left + slot * (currentIndex + board.elapsed),
     baseline,
   }
 }

@@ -93,7 +93,7 @@ export const es: Strings = {
     'Barras: dev fee real de cada mes. Línea: meta. Punteada: piso. Ambas arrancan en la base de 297.000 sats.',
   real: 'Real',
   projectedLegend: 'Proyección',
-  planStarts: 'arranca el plan',
+  planStarts: 'inicio del plan · 1 dic',
   today: 'hoy',
   paceChart: (month) => `Ritmo de ${month}`,
   paceChartDesc: 'Dev fee acumulado día por día frente a la meta y el piso prorrateados.',

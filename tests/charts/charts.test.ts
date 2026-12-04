@@ -82,7 +82,21 @@ describe('annualGeometry', () => {
 
   test('marks where the plan starts and where today is', () => {
     expect(g.planX).toBeGreaterThan(g.bars[2]!.center)
-    expect(g.todayX).toBe(g.bars[2]!.center)
+    expect(g.todayX).toBeGreaterThan(g.bars[2]!.x)
+    expect(g.todayX).toBeLessThan(g.planX)
+  })
+
+  test('puts "today" on its day within the month, not on the bar centre', () => {
+    // Arrange: 4 December 2026 at 00:00, 3 of 31 days elapsed
+    const december = annualGeometry(board('2026-12-04T00:00:00Z'), plan, FRAME)
+    const slot = (FRAME.width - FRAME.left - FRAME.right) / december.bars.length
+
+    // Assert: December's slot begins where the plan does
+    expect(december.todayX).toBeCloseTo(december.planX + (slot * 3) / 31, 6)
+  })
+
+  test('labels the plan start to the left of its line when there is room', () => {
+    expect(g.planLabelAnchor).toBe('end')
   })
 
   test('has no "today" once the plan is over', () => {
@@ -100,6 +114,7 @@ describe('annualGeometry', () => {
     const geometry = annualGeometry(b, { ...plan, history: [] }, FRAME)
     expect(geometry.meta).toHaveLength(12)
     expect(geometry.planX).toBe(FRAME.left)
+    expect(geometry.planLabelAnchor).toBe('start')
   })
 })
 
