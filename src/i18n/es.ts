@@ -73,6 +73,7 @@ export const es: Strings = {
   accumulatedTarget: (target) => `Meta a la fecha: ${target} sats`,
   accumulatedAhead: (sats) => `${sats} sats por delante`,
   accumulatedBehind: (sats) => `${sats} sats por detrás`,
+  atLeast: (figure) => `al menos ${figure}`,
   accumulatedShare: (annual, share) => `Meta del año: ${annual} sats · ${share} logrado`,
   accumulatedAnnual: (annual) => `Meta del año: ${annual} sats`,
   accumulatedMissing: (months) => `Sin datos de ${months}: la suma es un mínimo.`,

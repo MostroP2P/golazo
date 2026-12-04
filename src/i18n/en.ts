@@ -71,6 +71,7 @@ export const en: Strings = {
   accumulatedTarget: (target) => `Target to date: ${target} sats`,
   accumulatedAhead: (sats) => `${sats} sats ahead`,
   accumulatedBehind: (sats) => `${sats} sats behind`,
+  atLeast: (figure) => `at least ${figure}`,
   accumulatedShare: (annual, share) => `Year target: ${annual} sats · ${share} done`,
   accumulatedAnnual: (annual) => `Year target: ${annual} sats`,
   accumulatedMissing: (months) => `No data for ${months}: the total is a lower bound.`,

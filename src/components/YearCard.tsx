@@ -5,13 +5,20 @@ import { REQUIRED_GROWTH } from '~/model/indicators'
 import { formatChange, formatMonthShort, formatPercent, formatSats } from '~/model/format'
 
 /** Ahead or behind the target so far, in words and with its own icon, never colour alone. */
-function Gap({ gap }: { readonly gap: number }) {
+function Gap({
+  gap,
+  isLowerBound,
+}: {
+  readonly gap: number
+  readonly isLowerBound: boolean
+}) {
   const ahead = gap >= 0
   const sats = formatSats(Math.abs(gap))
+  const text = ahead ? t.accumulatedAhead(sats) : t.accumulatedBehind(sats)
   return (
     <span class={`fact__gap ${ahead ? 'good' : 'bad'}`}>
       <span aria-hidden="true">{ahead ? '▲' : '▼'}</span>{' '}
-      {ahead ? t.accumulatedAhead(sats) : t.accumulatedBehind(sats)}
+      {isLowerBound ? t.atLeast(text) : text}
     </span>
   )
 }
@@ -67,9 +74,16 @@ export function YearCard({ board }: { readonly board: Board }) {
               <span class="fact__note">
                 {t.accumulatedTarget(formatSats(acc.target))}
               </span>
-              <Gap gap={acc.gap} />
+              {acc.gap !== null ? (
+                <Gap gap={acc.gap} isLowerBound={acc.isLowerBound} />
+              ) : null}
               <span class="fact__note">
-                {t.accumulatedShare(formatSats(acc.annual), formatPercent(acc.share))}
+                {t.accumulatedShare(
+                  formatSats(acc.annual),
+                  acc.isLowerBound
+                    ? t.atLeast(formatPercent(acc.share))
+                    : formatPercent(acc.share),
+                )}
               </span>
             </dd>
           )}

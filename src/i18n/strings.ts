@@ -54,6 +54,7 @@ export type Strings = {
   readonly accumulatedAhead: (sats: string) => string
   readonly accumulatedBehind: (sats: string) => string
   readonly accumulatedShare: (annual: string, share: string) => string
+  readonly atLeast: (figure: string) => string
   readonly accumulatedAnnual: (annual: string) => string
   readonly accumulatedMissing: (months: string) => string
   readonly reviewBanner: string
