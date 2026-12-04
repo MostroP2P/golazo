@@ -2,7 +2,34 @@
 import { t } from '~/i18n'
 import type { Board } from '~/model/board'
 import { REQUIRED_GROWTH } from '~/model/indicators'
-import { formatChange, formatMonthShort, formatSats } from '~/model/format'
+import {
+  formatChange,
+  formatMonthShort,
+  formatPercent,
+  formatPercentFloor,
+  formatSats,
+  formatSatsFloor,
+} from '~/model/format'
+
+/** Ahead or behind the target so far, in words and with its own icon, never colour alone. */
+function Gap({
+  gap,
+  isLowerBound,
+}: {
+  readonly gap: number
+  readonly isLowerBound: boolean
+}) {
+  const ahead = gap >= 0
+  // Being ahead with a month missing is a minimum: round it down, never up.
+  const sats = isLowerBound ? formatSatsFloor(gap) : formatSats(Math.abs(gap))
+  const text = ahead ? t.accumulatedAhead(sats) : t.accumulatedBehind(sats)
+  return (
+    <span class={`fact__gap ${ahead ? 'good' : 'bad'}`}>
+      <span aria-hidden="true">{ahead ? '▲' : '▼'}</span>{' '}
+      {isLowerBound ? t.atLeast(text) : text}
+    </span>
+  )
+}
 
 export function YearCard({ board }: { readonly board: Board }) {
   const year = board.year
@@ -39,7 +66,7 @@ export function YearCard({ board }: { readonly board: Board }) {
             </dd>
           </div>
         ) : null}
-        <div class="fact">
+        <div class="fact fact--stack">
           <dt>{t.accumulated}</dt>
           {board.stage === 'before' ? (
             <dd>
@@ -51,9 +78,20 @@ export function YearCard({ board }: { readonly board: Board }) {
             </dd>
           ) : (
             <dd>
-              {t.accumulatedOf(formatSats(acc.actual), formatSats(acc.target))}
+              {formatSats(acc.actual)} sats
               <span class="fact__note">
-                {t.accumulatedAnnual(formatSats(acc.annual))}
+                {t.accumulatedTarget(formatSats(acc.target))}
+              </span>
+              {acc.gap !== null ? (
+                <Gap gap={acc.gap} isLowerBound={acc.isLowerBound} />
+              ) : null}
+              <span class="fact__note">
+                {t.accumulatedShare(
+                  formatSats(acc.annual),
+                  acc.isLowerBound
+                    ? t.atLeast(formatPercentFloor(acc.share))
+                    : formatPercent(acc.share),
+                )}
               </span>
             </dd>
           )}

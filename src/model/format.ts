@@ -82,6 +82,19 @@ export function formatSats(value: number | null | undefined): string {
   return present(value) ? active.integer.format(Math.round(value)) : ABSENT_TEXT
 }
 
+/**
+ * Absorbs binary error before rounding down: `0.7 / 100 × 1000` is 6.999…, and
+ * flooring it would state 0.6 % for an exact 0.7 %.
+ */
+const FLOOR_EPSILON = 1e-9
+
+/** A lower bound in sats: rounded down, so it never states more than is known. */
+export function formatSatsFloor(value: number | null | undefined): string {
+  return present(value)
+    ? active.integer.format(Math.floor(value + FLOOR_EPSILON))
+    : ABSENT_TEXT
+}
+
 /** USD with no decimals, as shown on screen. */
 export function formatUsd(value: number | null | undefined): string {
   return present(value) ? active.integer.format(Math.round(value)) : ABSENT_TEXT
@@ -101,6 +114,13 @@ export function formatDecimal(value: number | null | undefined): string {
 export function formatPercent(ratio: number | null | undefined): string {
   return present(ratio)
     ? `${active.oneDecimal.format(ratio * 100)}${active.percentSign}`
+    : ABSENT_TEXT
+}
+
+/** A lower bound as a percentage: rounded down at one decimal. */
+export function formatPercentFloor(ratio: number | null | undefined): string {
+  return present(ratio)
+    ? `${active.oneDecimal.format(Math.floor(ratio * 1000 + FLOOR_EPSILON) / 10)}${active.percentSign}`
     : ABSENT_TEXT
 }
 

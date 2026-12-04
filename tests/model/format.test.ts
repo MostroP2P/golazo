@@ -7,7 +7,9 @@ import {
   formatMonthLong,
   formatMonthShort,
   formatPercent,
+  formatPercentFloor,
   formatSats,
+  formatSatsFloor,
   formatUsd,
   formatUsdExact,
   setFormatLocale,
@@ -30,6 +32,17 @@ describe('es-AR formats (SPEC 6.4)', () => {
     expect(formatDecimal(54.564)).toBe('54,6')
   })
 
+  test('a lower bound rounds down, so it never states more than the data shows', () => {
+    expect(formatPercentFloor(0.0457247)).toBe('4,5 %')
+    expect(formatSatsFloor(13_419.6)).toBe('13.419')
+  })
+
+  test('rounding down survives binary fractions that land just under a decimal', () => {
+    // 0.7 / 100 is 0.006999…, and (0.7 + 0.1) × 10 is 7.999…, in binary
+    expect(formatPercentFloor(0.7 / 100)).toBe('0,7 %')
+    expect(formatSatsFloor((0.7 + 0.1) * 10)).toBe('8')
+  })
+
   test('a change carries its sign', () => {
     expect(formatChange(0.189)).toBe('+18,9 %')
     expect(formatChange(-0.05)).toBe('−5,0 %')
@@ -47,6 +60,8 @@ describe('es-AR formats (SPEC 6.4)', () => {
       formatUsdExact,
       formatDecimal,
       formatPercent,
+      formatPercentFloor,
+      formatSatsFloor,
       formatChange,
       formatMillions,
     ]) {

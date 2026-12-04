@@ -110,6 +110,51 @@ describe('year indicators (SPEC 5.8)', () => {
     expect(result.missing).toEqual([])
   })
 
+  test('accumulated: the gap to the target so far and the share of the year done', () => {
+    // Arrange: target so far = 360,000 + 436,000 × 15.5 / 31 = 578,000
+    const now = at('2027-01-16T12:00:00Z')
+    const reals = new Map([
+      ['2026-12', 350_000],
+      ['2027-01', 200_000],
+    ])
+
+    // Act
+    const result = accumulated(plan, reals, now, (m) => phaseOf(m, now))
+
+    // Assert
+    expect(result.gap).toBeCloseTo(550_000 - 578_000, 6)
+    expect(result.share).toBeCloseTo(550_000 / 15_309_000, 12)
+    expect(result.isLowerBound).toBe(false)
+  })
+
+  test('accumulated: with a month missing, a shortfall is unknown, not a figure', () => {
+    // Arrange: December absent, January 200,000 against 578,000 so far
+    const now = at('2027-01-16T12:00:00Z')
+
+    // Act
+    const result = accumulated(plan, new Map([['2027-01', 200_000]]), now, (m) =>
+      phaseOf(m, now),
+    )
+
+    // Assert: December could hold the difference
+    expect(result.gap).toBeNull()
+    expect(result.isLowerBound).toBe(true)
+  })
+
+  test('accumulated: with a month missing, being ahead holds as a lower bound', () => {
+    // Arrange: December absent, January 700,000 against 578,000 so far
+    const now = at('2027-01-16T12:00:00Z')
+
+    // Act
+    const result = accumulated(plan, new Map([['2027-01', 700_000]]), now, (m) =>
+      phaseOf(m, now),
+    )
+
+    // Assert
+    expect(result.gap).toBeCloseTo(122_000, 6)
+    expect(result.isLowerBound).toBe(true)
+  })
+
   test('accumulated names the months whose figure is absent', () => {
     const now = at('2027-01-16T12:00:00Z')
     const result = accumulated(plan, new Map(), now, (m) => phaseOf(m, now))

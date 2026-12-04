@@ -705,6 +705,32 @@ main {
   color: var(--ink-3);
 }
 
+/* A figure with several labelled lines under it: full width, read top to bottom. */
+.fact--stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.fact--stack dd {
+  text-align: left;
+  font-size: 1.25rem;
+}
+
+.fact__gap {
+  display: block;
+  margin: 4px 0 2px;
+  font-size: 0.9rem;
+}
+
+.fact__gap.good {
+  color: var(--verde);
+}
+
+.fact__gap.bad {
+  color: var(--ambar);
+}
+
 .fact dd.good {
   color: var(--verde);
 }
