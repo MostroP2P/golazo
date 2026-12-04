@@ -62,11 +62,12 @@ describe('the board view, from the real snapshot', () => {
 })
 
 describe('the board during the plan', () => {
-  function withDevFees(
-    rows: [string, number | null, number][],
-    extra: Record<string, DocState> = {},
-  ) {
-    const snap = snapshot()
+  type Rows = [string, number | null, number][]
+
+  /** The real 2026 monthly document with its payload swapped for `rows`. */
+  function devFeesDoc(rows: Rows): DocState {
+    const live = snapshot().documents.get('series:dev-fees:monthly:2026')!
+    if (live.status !== 'live') throw new Error('the snapshot lacks the 2026 dev fees')
     const payload: Payload = {
       ...series(['total_sats', 'coverage'], rows),
       columns: [
@@ -75,14 +76,12 @@ describe('the board during the plan', () => {
         { name: 'coverage', unit: 'ratio' },
       ],
     }
-    const live = snap.documents.get('series:dev-fees:monthly:2026')!
-    const documents = new Map(snap.documents)
-    if (live.status === 'live') {
-      documents.set('series:dev-fees:monthly:2027', {
-        ...live,
-        envelope: { ...live.envelope, payload },
-      })
-    }
+    return { ...live, envelope: { ...live.envelope, payload } }
+  }
+
+  function withDevFees(rows: Rows, extra: Record<string, DocState> = {}) {
+    const documents = new Map(snapshot().documents)
+    documents.set('series:dev-fees:monthly:2027', devFeesDoc(rows))
     for (const [d, state] of Object.entries(extra)) documents.set(d, state)
     return documents
   }
@@ -142,7 +141,27 @@ describe('the board during the plan', () => {
   })
 
   test('the year to date says how far behind the target so far it is, in words', () => {
-    // Arrange: 149,433 against 1,060,000 so far
+    // Arrange: 350,000 + 100,000 against 360,000 + 436,000 × 15.5 / 31 = 578,000
+    const documents = withDevFees([['2027-01', 100_000, 1]], {
+      'series:dev-fees:monthly:2026': devFeesDoc([
+        ['2026-11', 300_000, 1],
+        ['2026-12', 350_000, 1],
+      ]),
+    })
+
+    // Act
+    render(
+      <Tablero app={appView({ now: Date.parse('2027-01-16T12:00:00Z'), documents })} />,
+    )
+
+    // Assert
+    const fact = screen.getByText('Acumulado del plan').parentElement!
+    expect(fact.textContent).toContain('128.000 sats por detrás')
+    expect(fact.textContent).toContain('Meta del año: 15.309.000 sats · 2,9 % logrado')
+  })
+
+  test('with a month missing, the year to date claims no shortfall it cannot know', () => {
+    // Arrange: December absent; 149,433 against 1,060,000 so far
     const documents = withDevFees([
       ['2027-01', 100_000, 1],
       ['2027-02', 49_433, 1],
@@ -155,12 +174,12 @@ describe('the board during the plan', () => {
 
     // Assert
     const fact = screen.getByText('Acumulado del plan').parentElement!
-    expect(fact.textContent).toContain('910.567 sats por detrás')
-    expect(fact.textContent).toContain('Meta del año: 15.309.000 sats · 1,0 % logrado')
+    expect(fact.textContent).not.toMatch(/por detrás|por delante/)
+    expect(fact.textContent).toContain('al menos 1,0 % logrado')
   })
 
-  test('the year to date says how far ahead of the target so far it is, in words', () => {
-    // Arrange: 500,000 against 360,000 + 436,000 × 9 / 31 = 486,580.6 so far
+  test('with a month missing, being ahead is said as a lower bound', () => {
+    // Arrange: December absent; 500,000 against 360,000 + 436,000 × 9 / 31 = 486,580.6
     const documents = withDevFees([['2027-01', 500_000, 1]])
 
     // Act
@@ -170,7 +189,7 @@ describe('the board during the plan', () => {
 
     // Assert
     const fact = screen.getByText('Acumulado del plan').parentElement!
-    expect(fact.textContent).toContain('13.419 sats por delante')
+    expect(fact.textContent).toContain('al menos 13.419 sats por delante')
   })
 
   test('an unverified series shows why and no figure', () => {
