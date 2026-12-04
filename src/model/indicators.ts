@@ -78,6 +78,10 @@ export type Accumulated = {
   /** Targets of closed months plus the current month's target pro rata. */
   readonly target: number
   readonly annual: number
+  /** `actual − target`: ahead of the plan so far when positive, behind when negative. */
+  readonly gap: number
+  /** `actual / annual`: how much of the year's target is already in. */
+  readonly share: number
   /** Plan months so far whose fee is absent: the sum is a lower bound. */
   readonly missing: readonly string[]
 }
@@ -106,7 +110,8 @@ export function accumulated(
         ? month.metaSats
         : (month.metaSats * daysElapsed(month.month, now)) / daysInMonth(month.month)
   }
-  return { actual, target, annual: annualTarget(plan), missing }
+  const annual = annualTarget(plan)
+  return { actual, target, annual, gap: actual - target, share: actual / annual, missing }
 }
 
 /** Closed months in green over all closed months. */

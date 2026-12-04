@@ -50,7 +50,10 @@ export type Strings = {
   readonly growthNeeded: (pct: string) => string
   readonly requiredRate: string
   readonly accumulated: string
-  readonly accumulatedOf: (actual: string, target: string) => string
+  readonly accumulatedTarget: (target: string) => string
+  readonly accumulatedAhead: (sats: string) => string
+  readonly accumulatedBehind: (sats: string) => string
+  readonly accumulatedShare: (annual: string, share: string) => string
   readonly accumulatedAnnual: (annual: string) => string
   readonly accumulatedMissing: (months: string) => string
   readonly reviewBanner: string

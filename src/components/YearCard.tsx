@@ -2,7 +2,19 @@
 import { t } from '~/i18n'
 import type { Board } from '~/model/board'
 import { REQUIRED_GROWTH } from '~/model/indicators'
-import { formatChange, formatMonthShort, formatSats } from '~/model/format'
+import { formatChange, formatMonthShort, formatPercent, formatSats } from '~/model/format'
+
+/** Ahead or behind the target so far, in words and with its own icon, never colour alone. */
+function Gap({ gap }: { readonly gap: number }) {
+  const ahead = gap >= 0
+  const sats = formatSats(Math.abs(gap))
+  return (
+    <span class={`fact__gap ${ahead ? 'good' : 'bad'}`}>
+      <span aria-hidden="true">{ahead ? '▲' : '▼'}</span>{' '}
+      {ahead ? t.accumulatedAhead(sats) : t.accumulatedBehind(sats)}
+    </span>
+  )
+}
 
 export function YearCard({ board }: { readonly board: Board }) {
   const year = board.year
@@ -39,7 +51,7 @@ export function YearCard({ board }: { readonly board: Board }) {
             </dd>
           </div>
         ) : null}
-        <div class="fact">
+        <div class="fact fact--stack">
           <dt>{t.accumulated}</dt>
           {board.stage === 'before' ? (
             <dd>
@@ -51,9 +63,13 @@ export function YearCard({ board }: { readonly board: Board }) {
             </dd>
           ) : (
             <dd>
-              {t.accumulatedOf(formatSats(acc.actual), formatSats(acc.target))}
+              {formatSats(acc.actual)} sats
               <span class="fact__note">
-                {t.accumulatedAnnual(formatSats(acc.annual))}
+                {t.accumulatedTarget(formatSats(acc.target))}
+              </span>
+              <Gap gap={acc.gap} />
+              <span class="fact__note">
+                {t.accumulatedShare(formatSats(acc.annual), formatPercent(acc.share))}
               </span>
             </dd>
           )}
