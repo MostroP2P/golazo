@@ -67,6 +67,13 @@ export type Strings = {
   readonly onTarget: string
   readonly belowTarget: string
   readonly noHistory: string
+  /**
+   * Under the completion rate: orders that closed from the book, with nobody
+   * taking them. `share` is over the orders that closed, absent when unpublished.
+   */
+  readonly untakenLine: (count: string, share: string | null) => string
+  /** Under the completion rate: orders taken and closed without succeeding. */
+  readonly notCompletedLine: (count: string, share: string | null) => string
   readonly annualChart: string
   readonly annualChartDesc: string
   readonly real: string

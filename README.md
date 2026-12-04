@@ -15,7 +15,8 @@ It answers four questions at a glance:
 - How much has the dev fund received so far, and what is the projection?
 - How far is the final target?
 - Which lever is failing: completed orders, completion rate, average ticket or
-  active nodes?
+  active nodes? And when it is the completion rate, whether orders go untaken
+  or are taken and then fall through.
 
 The full specification is [`docs/SPEC.md`](docs/SPEC.md); instructions for
 contributors and coding agents are in [`AGENTS.md`](AGENTS.md).

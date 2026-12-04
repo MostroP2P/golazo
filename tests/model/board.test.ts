@@ -482,3 +482,76 @@ describe('Codex review on #1: a month the index has closed but the fee has not',
     expect(board.year.closedOnTarget.total).toBe(1)
   })
 })
+
+describe('untaken and not-completed orders beside the completion rate', () => {
+  /** The 2026 monthly orders series with the outcome columns bestiario#106 adds. */
+  function ordersWithOutcomes(row: readonly (string | number | null)[]): Payload {
+    const payload = series(
+      [
+        'created',
+        'completed',
+        'untaken',
+        'untaken_rate',
+        'not_completed',
+        'not_completed_rate',
+      ],
+      [row],
+    )
+    return {
+      ...payload,
+      columns: payload.columns.map((column) =>
+        column.name.endsWith('_rate') ? { ...column, unit: 'ratio' as const } : column,
+      ),
+    }
+  }
+
+  test('reads the month’s untaken and not completed orders, with their shares', () => {
+    // Arrange
+    const docs = withDocs({
+      'series:orders:monthly:2026': ordersWithOutcomes([
+        '2026-11',
+        6525,
+        1461,
+        4200,
+        0.72,
+        310,
+        0.053,
+      ]),
+    })
+
+    // Act
+    const board = buildBoard(input('2026-11-27T18:37:00Z', { source: sourcesFrom(docs) }))
+
+    // Assert
+    expect(board.current.outcomes).toEqual({
+      untaken: 4200,
+      untakenRate: 0.72,
+      notCompleted: 310,
+      notCompletedRate: 0.053,
+    })
+  })
+
+  test('a series from before bestiario published them has no breakdown, not a zero one', () => {
+    const board = buildBoard(input('2026-11-27T18:37:00Z'))
+
+    expect(board.current.outcomes).toBeNull()
+  })
+
+  test('a month whose cells are null has no breakdown', () => {
+    const docs = withDocs({
+      'series:orders:monthly:2026': ordersWithOutcomes([
+        '2026-11',
+        6525,
+        1461,
+        null,
+        null,
+        null,
+        null,
+      ]),
+    })
+
+    const board = buildBoard(input('2026-11-27T18:37:00Z', { source: sourcesFrom(docs) }))
+
+    expect(board.current.outcomes).toBeNull()
+  })
+})

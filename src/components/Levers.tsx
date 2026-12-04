@@ -4,6 +4,7 @@ import type { Board } from '~/model/board'
 import type { Plan } from '~/plan/types'
 import { formatDecimal, formatPercent, formatSats, formatUsd } from '~/model/format'
 import { onTarget } from '~/model/indicators'
+import type { Outcomes } from '~/model/rows'
 import { valueOf, type Datum } from '~/model/source'
 import { problemText } from './Problem'
 import { LightIcon } from './Icons'
@@ -13,6 +14,8 @@ type LeverView = {
   readonly value: string
   readonly unit?: string
   readonly sub?: string
+  /** Supporting lines under the value, read in order. */
+  readonly details?: readonly string[]
   readonly target: string
   readonly final: string
   readonly ok: boolean | null
@@ -33,6 +36,11 @@ function Lever({ lever }: { readonly lever: LeverView }) {
         </p>
       )}
       {lever.sub ? <p class="lever__targets">{lever.sub}</p> : null}
+      {lever.details?.map((detail) => (
+        <p key={detail} class="lever__targets">
+          {detail}
+        </p>
+      ))}
       <p class="lever__targets">
         {lever.target} · {lever.final}
       </p>
@@ -51,6 +59,17 @@ function Lever({ lever }: { readonly lever: LeverView }) {
       </div>
     </li>
   )
+}
+
+function outcomeLines(outcomes: Outcomes): readonly string[] {
+  const share = (rate: number | null) => (rate === null ? null : formatPercent(rate))
+  return [
+    t.untakenLine(formatSats(outcomes.untaken), share(outcomes.untakenRate)),
+    t.notCompletedLine(
+      formatSats(outcomes.notCompleted),
+      share(outcomes.notCompletedRate),
+    ),
+  ]
 }
 
 export function Levers({ board, plan }: { readonly board: Board; readonly plan: Plan }) {
@@ -72,6 +91,9 @@ export function Levers({ board, plan }: { readonly board: Board; readonly plan: 
     {
       key: 'rate',
       value: formatPercent(row.rate.value),
+      // Why the rest did not complete: never taken, or taken and fallen
+      // through. Shown only once bestiario publishes it (bestiario#106).
+      ...(row.outcomes ? { details: outcomeLines(row.outcomes) } : {}),
       target: goalLabel(formatPercent(goal.completionRate)),
       final: t.leverFinal(formatPercent(final.completionRate)),
       ok: row.rate.ok,

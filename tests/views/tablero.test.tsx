@@ -309,3 +309,49 @@ describe('a provisional month in the table', () => {
     expect(row.textContent).toContain('proyectado')
   })
 })
+
+describe('the completion rate’s breakdown', () => {
+  /** The real 2026 monthly orders document, with the outcome columns added to November. */
+  function ordersDoc(): DocState {
+    const live = snapshot().documents.get('series:orders:monthly:2026')!
+    if (live.status !== 'live') throw new Error('the snapshot lacks the 2026 orders')
+    const base = series(
+      [
+        'created',
+        'completed',
+        'untaken',
+        'untaken_rate',
+        'not_completed',
+        'not_completed_rate',
+      ],
+      [['2026-11', 6525, 1461, 4200, 0.72, 310, 0.053]],
+    )
+    const payload: Payload = {
+      ...base,
+      columns: base.columns.map((column) =>
+        column.name.endsWith('_rate') ? { ...column, unit: 'ratio' as const } : column,
+      ),
+    }
+    return { ...live, envelope: { ...live.envelope, payload } }
+  }
+
+  test('says how many orders went untaken and how many were taken but not completed', () => {
+    // Arrange
+    const documents = new Map(snapshot().documents)
+    documents.set('series:orders:monthly:2026', ordersDoc())
+
+    // Act
+    render(<Tablero app={appView({ documents })} />)
+
+    // Assert
+    expect(screen.getByText('No tomadas: 4.200 · 72,0 % de las cerradas')).toBeTruthy()
+    expect(screen.getByText('No completadas: 310 · 5,3 % de las cerradas')).toBeTruthy()
+  })
+
+  test('adds nothing while the published series predates the breakdown', () => {
+    render(<Tablero app={appView()} />)
+
+    expect(screen.queryByText(/No tomadas/)).toBeNull()
+    expect(screen.queryByText(/No completadas/)).toBeNull()
+  })
+})

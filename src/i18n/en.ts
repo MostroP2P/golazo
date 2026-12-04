@@ -89,6 +89,14 @@ export const en: Strings = {
   leverFinal: (v) => `final target ${v}`,
   onTarget: 'On target',
   belowTarget: 'Below',
+  untakenLine: (count, share) =>
+    share === null
+      ? `Untaken: ${count}`
+      : `Untaken: ${count} · ${share} of closed orders`,
+  notCompletedLine: (count, share) =>
+    share === null
+      ? `Not completed: ${count}`
+      : `Not completed: ${count} · ${share} of closed orders`,
   noHistory: 'no historical figure',
   annualChart: 'Monthly dev fee',
   annualChartDesc:
