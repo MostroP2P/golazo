@@ -175,7 +175,8 @@ describe('the board during the plan', () => {
     // Assert
     const fact = screen.getByText('Acumulado del plan').parentElement!
     expect(fact.textContent).not.toMatch(/por detrás|por delante/)
-    expect(fact.textContent).toContain('al menos 1,0 % logrado')
+    // 149,433 / 15,309,000 = 0.976 %: a lower bound rounds down, not up to 1,0 %
+    expect(fact.textContent).toContain('al menos 0,9 % logrado')
   })
 
   test('with a month missing, being ahead is said as a lower bound', () => {
