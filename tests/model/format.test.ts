@@ -38,8 +38,8 @@ describe('es-AR formats (SPEC 6.4)', () => {
   })
 
   test('rounding down survives binary fractions that land just under a decimal', () => {
-    // 0.029 × 1000 and (0.7 + 0.1) × 10 fall just under 29 and 8 in binary
-    expect(formatPercentFloor(0.029)).toBe('2,9 %')
+    // 0.7 / 100 is 0.006999…, and (0.7 + 0.1) × 10 is 7.999…, in binary
+    expect(formatPercentFloor(0.7 / 100)).toBe('0,7 %')
     expect(formatSatsFloor((0.7 + 0.1) * 10)).toBe('8')
   })
 
