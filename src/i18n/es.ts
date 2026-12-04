@@ -91,6 +91,14 @@ export const es: Strings = {
   leverFinal: (v) => `meta final ${v}`,
   onTarget: 'En meta',
   belowTarget: 'Por debajo',
+  untakenLine: (count, share) =>
+    share === null
+      ? `No tomadas: ${count}`
+      : `No tomadas: ${count} · ${share} de las cerradas`,
+  notCompletedLine: (count, share) =>
+    share === null
+      ? `No completadas: ${count}`
+      : `No completadas: ${count} · ${share} de las cerradas`,
   noHistory: 'sin dato histórico',
   annualChart: 'Dev fee mensual',
   annualChartDesc:

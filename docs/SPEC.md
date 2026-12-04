@@ -236,7 +236,7 @@ Golazo requests these `d` values in a single `REQ` (in addition to `index`). `<a
 | Document | Columns or metrics it uses | What for |
 | --- | --- | --- |
 | `series:dev-fees:monthly:<año>` | `date`, `total_sats` (sats), `paid` (count), `coverage` (ratio) | Actual dev fee for each month. Main source for the traffic light |
-| `series:orders:monthly:<año>` | `date`, `created`, `completed` (count) | Orders per day and completion rate |
+| `series:orders:monthly:<año>` | `date`, `created`, `completed` (count); `untaken`, `not_completed` (count), `untaken_rate`, `not_completed_rate` (ratio) | Orders per day and completion rate; what became of the orders that did not complete (5.7) |
 | `series:volume:monthly:<año>` | `date`, `sats`, `completed`, `ticket_avg` (sats) | Average ticket and volume |
 | `series:dev-fees:daily:<mes>` | `date` (day), `total_sats` | Daily chart for the current month and cross-check |
 | `series:orders:daily:<mes>` | `date`, `created`, `completed` | Daily pace for the current month |
@@ -351,6 +351,8 @@ All of them are "more is better": they are on target if `value ≥ target for th
 
 Real example (November 2026, in progress): `1,461 / 26.776 = 54.6` orders per day; `1,461 / 6,525 = 22.4%`.
 
+**Why orders do not complete.** Under the completion rate, two supporting lines read bestiario's split of the month's canceled orders by the leg that closed them (bestiario#106): _untaken_ ("No tomadas"), `untaken` — published and canceled or expired with nobody taking them, a taker who walked away counting as no take — and _not completed_ ("No completadas"), `not_completed` — taken, and canceled before they succeeded. Each is written as its count and its share, `untaken_rate` and `not_completed_rate`. Those shares are bestiario's own, over the orders that **closed** in the month (completed + canceled), not over the orders created that Golazo's completion rate divides by, so they are labelled "of closed orders" ("de las cerradas") and never presented as parts of the rate above them. They carry no target and no light: they say which half of the conversion lever is failing — the book (nobody takes) or the trade (taken, then lost). The lines appear only when both counts are published for the month; a series from before bestiario signed them adds nothing, never a zero.
+
 ### 5.8 Year indicators
 
 - **Progress toward the final target:** `(V(current month) − 297,000) / (2,970,000 − 297,000)`, measured from the base: 0% at the base, 100% on the ×10 target, below 0% under the base. Measuring from zero would start the bar a tenth full before anything had grown. The ×5 floor sits at `(1,485,000 − 297,000) / (2,970,000 − 297,000) = 44.4%` of the bar.
@@ -408,7 +410,7 @@ Golazo answers four questions in under 10 seconds: **Are we green, yellow or red
 1. **Header.** Name, connection state ("Live" ("En vivo"), "Cached data" ("Datos en caché"), "Offline" ("Sin conexión")), date and time of `ahora` in UTC, stale-data warning or alarm (3.4), a button to force a reload and a link to `#/confianza`.
 2. **Month card.** Number and name of the plan month; traffic-light state with text and icon, plus the "projected" label if it is the month in progress; accumulated dev fee and elapsed days; projection in sats and in USD with the price used; target and floor for the month in sats and USD; progress bar from the base toward the final target (5.8), starting empty at the base, with marks for the ×5 floor and the ×10 target. Before the plan, the card says "Before the plan · November 2026" ("Antes del plan · noviembre 2026"), compares against the base and shows the first target (360,000 sats in December).
 3. **Year summary.** The indicators from section 5.8 and the review banner when applicable.
-4. **Four indicators** (5.7): value, target for the month, final target and "On target" or "Below" ("Por debajo") as text.
+4. **Four indicators** (5.7): value, target for the month, final target and "On target" or "Below" ("Por debajo") as text. The completion rate also lists its untaken and not-completed orders when published (5.7).
 5. **Annual chart.** Dev fee bars per month from September 2026; the bar for the month in progress shows the accumulated amount in the "actual" color and the projection above it in a light tone; target line (12 points, with the quarter closes larger) and dotted floor line, both starting at the 297,000-sats base; a "plan starts · Dec 1" ("inicio del plan · 1 dic") mark on the line between November and December, labelled to its left, and a "today" ("hoy") mark at the archive's position within the month in progress (`diasTranscurridos / diasMes` of the month's width), labelled to its right and lower, so the two never read as one phrase. Axis starts at zero. Every bar and point has a tooltip with the exact value.
 6. **Current month pace.** Dev fee accumulated day by day (from `series:dev-fees:daily:<mes>`) against the prorated target line `metaSats × day / diasMes` and the floor line.
 7. **Month-by-month table.** Columns: month, target (sats), target (ref. USD), floor (sats), actual (sats, with "proj." ("proy.") if it is the month in progress), price used, actual (USD), % of target, orders per day vs target, completion rate vs target, ticket vs target, state. The month in progress row is highlighted. Future months show only the targets.

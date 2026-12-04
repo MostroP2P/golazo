@@ -68,6 +68,8 @@ export type MonthRow = {
   readonly shareOfMeta: number | null
   readonly perDay: Lever
   readonly rate: Lever
+  /** What became of the month's other closed orders; `null` when unpublished. */
+  readonly outcomes: Outcomes | null
   readonly ticket: Lever
   readonly ticketUsd: number | null
   readonly restated: string | null
@@ -120,6 +122,37 @@ function restatement(input: BoardInput, month: string, phase: Phase, real: Datum
   return valueOf(before) === valueOf(real) ? null : restated.because
 }
 
+/**
+ * The canceled orders of a month split by the leg that closed them
+ * (bestiario#106): untaken closed from the book, not completed closed from a
+ * trade. The shares are bestiario's, over the orders that *closed* in the
+ * month — not over the orders created, which is what Golazo's completion
+ * rate divides by — and are labelled so on screen.
+ */
+export type Outcomes = {
+  readonly untaken: number
+  readonly untakenRate: number | null
+  readonly notCompleted: number
+  readonly notCompletedRate: number | null
+}
+
+/**
+ * Absent unless both counts are published: a series from before bestiario
+ * signed them has no such columns, and that is no breakdown, not a zero one.
+ */
+function outcomesOf(orders: Source, month: string): Outcomes | null {
+  const cell = (column: string) => valueOf(seriesCell(orders, month, column))
+  const untaken = cell('untaken')
+  const notCompleted = cell('not_completed')
+  if (untaken === null || notCompleted === null) return null
+  return {
+    untaken,
+    untakenRate: cell('untaken_rate'),
+    notCompleted,
+    notCompletedRate: cell('not_completed_rate'),
+  }
+}
+
 function lever(datum: Datum, value: number | null, target: number | null): Lever {
   return { value, target, ok: onTarget(value, target), datum }
 }
@@ -148,6 +181,7 @@ function levers(input: BoardInput, month: string, targets: Targets) {
       completionRate(done, valueOf(created)),
       targets.completionRate,
     ),
+    outcomes: outcomesOf(orders, month),
     ticket: lever(ticket, valueOf(ticket), targets.ticketSats),
   }
 }
