@@ -48,6 +48,8 @@ export type Strings = {
   readonly closedOnTarget: (green: number, total: number) => string
   /** Shown instead of `closedOnTarget` while no plan month has closed: "0 of 0" reads like a failure. */
   readonly noClosedMonths: string
+  /** Shown instead of `noClosedMonths` while every closed plan month still waits for its closing data. */
+  readonly provisionalClosed: (count: number) => string
   readonly growthVs: (month: string) => string
   readonly growthNeeded: (pct: string) => string
   readonly requiredRate: string
