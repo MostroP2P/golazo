@@ -470,6 +470,7 @@ describe('Codex review on #1: a month the index has closed but the fee has not',
     expect(december.evaluation.kind).toBe('projected')
     expect(december.provisional).toBe(true)
     expect(board.year.closedOnTarget).toEqual({ green: 0, total: 0 })
+    expect(board.year.provisionalClosed).toBe(1)
     expect(board.year.reviewAlert).toBe(false)
   })
 
@@ -480,6 +481,7 @@ describe('Codex review on #1: a month the index has closed but the fee has not',
     const board = buildBoard(input('2027-01-02T00:00:00Z', { source: sourcesFrom(docs) }))
     expect(board.rows.find((r) => r.month === '2026-12')!.provisional).toBe(false)
     expect(board.year.closedOnTarget.total).toBe(1)
+    expect(board.year.provisionalClosed).toBe(0)
   })
 })
 
