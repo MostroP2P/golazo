@@ -66,6 +66,7 @@ export const es: Strings = {
   closedLabel: 'Meses cerrados en meta',
   perMonth: 'por mes',
   closedOnTarget: (g, t) => `${g} de ${t}`,
+  noClosedMonths: 'Aún no cierra ningún mes',
   growthVs: (month) => `Crecimiento vs ${month}`,
   growthNeeded: (pct) => `necesario ${pct}`,
   requiredRate: 'Ritmo necesario desde hoy',

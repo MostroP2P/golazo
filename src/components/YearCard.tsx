@@ -45,7 +45,9 @@ export function YearCard({ board }: { readonly board: Board }) {
         <div class="fact">
           <dt>{t.closedLabel}</dt>
           <dd>
-            {t.closedOnTarget(year.closedOnTarget.green, year.closedOnTarget.total)}
+            {year.closedOnTarget.total === 0
+              ? t.noClosedMonths
+              : t.closedOnTarget(year.closedOnTarget.green, year.closedOnTarget.total)}
           </dd>
         </div>
         <div class="fact">

@@ -64,6 +64,7 @@ export const en: Strings = {
   closedLabel: 'Closed months on target',
   perMonth: 'per month',
   closedOnTarget: (g, total) => `${g} of ${total}`,
+  noClosedMonths: 'No month has closed yet',
   growthVs: (month) => `Growth vs ${month}`,
   growthNeeded: (pct) => `needed ${pct}`,
   requiredRate: 'Required pace from now',
