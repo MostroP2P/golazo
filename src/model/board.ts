@@ -50,6 +50,8 @@ export type Pace = {
 
 export type YearSummary = {
   readonly closedOnTarget: { readonly green: number; readonly total: number }
+  /** Months the index has closed whose closing data has not arrived: not yet in `closedOnTarget`. */
+  readonly provisionalClosed: number
   readonly previousMonth: string
   readonly growth: number | null
   readonly requiredRate: number | null
@@ -144,6 +146,9 @@ function yearSummary(input: BoardInput, rows: readonly MonthRow[], current: Mont
   const reals = new Map(planRows.map((row) => [row.month, valueOf(row.real)]))
   return {
     closedOnTarget: closedOnTarget(closedLights),
+    provisionalClosed: planRows.filter(
+      (row) => row.state === 'cerrado' && row.provisional,
+    ).length,
     previousMonth,
     growth: growth(value, previous ? valueOf(previous.real) : null),
     requiredRate: requiredRate(value, current.target?.n ?? 0, plan),
