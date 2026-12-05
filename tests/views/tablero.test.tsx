@@ -39,6 +39,12 @@ describe('the board view, from the real snapshot', () => {
     expect(screen.getAllByText('Pendiente')).toHaveLength(4)
   })
 
+  test('says no month has closed yet instead of a bare "0 de 0" before the first close', () => {
+    render(<Tablero app={appView()} />)
+    expect(screen.getByText('Aún no cierra ningún mes')).toBeTruthy()
+    expect(screen.queryByText('0 de 0')).toBeNull()
+  })
+
   test('warns when the index is more than six hours old', () => {
     const createdAt = Math.floor(Date.now() / 1000) - 7 * 3600
     render(<Tablero app={appView({ createdAt })} />)
