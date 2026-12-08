@@ -71,6 +71,8 @@ export type MonthRow = {
   /** What became of the month's other closed orders; `null` when unpublished. */
   readonly outcomes: Outcomes | null
   readonly ticket: Lever
+  /** Completed orders: expected by the plan, counted so far, and projected. */
+  readonly orders: OrdersCount
   readonly ticketUsd: number | null
   readonly restated: string | null
   /**
@@ -153,11 +155,25 @@ function outcomesOf(orders: Source, month: string): Outcomes | null {
   }
 }
 
+/**
+ * SPEC 5.7. The month's completed orders, projected the way the fee is
+ * (5.2): over the days the orders document covers, and not before the third.
+ */
+export type OrdersCount = {
+  /** Completed so far; the month's total once it is closed. */
+  readonly done: number | null
+  readonly target: number | null
+  readonly evaluation: Evaluation
+  /** The projection (or the closed total) against the target. */
+  readonly ok: boolean | null
+}
+
 function lever(datum: Datum, value: number | null, target: number | null): Lever {
   return { value, target, ok: onTarget(value, target), datum }
 }
 
 type Targets = {
+  readonly completedPerMonth: number
   readonly completedPerDay: number
   readonly completionRate: number
   readonly ticketSats: number
@@ -170,7 +186,15 @@ function levers(input: BoardInput, month: string, targets: Targets) {
   const created = seriesCell(orders, month, 'created')
   const ticket = seriesCell(input.source(volumeMonthly(month)), month, 'ticket_avg')
   const done = valueOf(completed)
+  const ordersPhase = phaseOf(month, ordersNow)
+  const ordersEvaluation = evaluate(done, month, ordersNow)
   return {
+    orders: {
+      done: ordersPhase === 'future' ? null : done,
+      target: targets.completedPerMonth,
+      evaluation: ordersEvaluation,
+      ok: onTarget(judged(ordersEvaluation), targets.completedPerMonth),
+    },
     perDay: lever(
       completed,
       completedPerDay(done, month, phaseOf(month, ordersNow), ordersNow),

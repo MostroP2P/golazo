@@ -95,6 +95,11 @@ export function formatSatsFloor(value: number | null | undefined): string {
     : ABSENT_TEXT
 }
 
+/** A count of things (orders), rounded to an integer. */
+export function formatCount(value: number | null | undefined): string {
+  return present(value) ? active.integer.format(Math.round(value)) : ABSENT_TEXT
+}
+
 /** USD with no decimals, as shown on screen. */
 export function formatUsd(value: number | null | undefined): string {
   return present(value) ? active.integer.format(Math.round(value)) : ABSENT_TEXT

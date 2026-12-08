@@ -34,6 +34,23 @@ describe('the board view, from the real snapshot', () => {
     expect(screen.getByText('Base (sep–nov 2026)')).toBeTruthy()
   })
 
+  test('the month table shows the completed orders expected, so far and projected', () => {
+    render(<Tablero app={appView()} />)
+    for (const name of [
+      'Órdenes esperadas',
+      'Órdenes en el mes',
+      'Proyección de órdenes',
+    ]) {
+      expect(screen.getByRole('columnheader', { name })).toBeTruthy()
+    }
+    const december = screen
+      .getByRole('rowheader', { name: /diciembre 2026/ })
+      .closest('tr')!
+    expect(december.textContent).toContain('1.504')
+    const base = screen.getByText('Base (sep–nov 2026)').closest('tr')!
+    expect(base.textContent).toContain('1.278')
+  })
+
   test('shows the quarter closes as pending before the plan', () => {
     render(<Tablero app={appView()} />)
     expect(screen.getAllByText('Pendiente')).toHaveLength(4)

@@ -30,7 +30,13 @@ function isRate(value: unknown): value is number {
   return isPositive(value) && value <= 1
 }
 
-const MONTH_NUMBERS = ['completedPerDay', 'ticketSats', 'createdPerMonth', 'activeNodes']
+const MONTH_NUMBERS = [
+  'completedPerMonth',
+  'completedPerDay',
+  'ticketSats',
+  'createdPerMonth',
+  'activeNodes',
+]
 
 function checkMonth(raw: unknown, index: number, errors: string[]): raw is PlanMonth {
   const where = `months[${index}]`

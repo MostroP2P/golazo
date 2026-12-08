@@ -4,6 +4,7 @@ import type { Board } from '~/model/board'
 import type { Plan } from '~/plan/types'
 import type { MonthRow } from '~/model/rows'
 import {
+  formatCount,
   formatDecimal,
   formatMonthLong,
   formatPercent,
@@ -44,6 +45,34 @@ function realCell(row: MonthRow) {
   )
 }
 
+/** Expected, so far and projected completed orders (SPEC 5.7). */
+function OrderCells({ row }: { readonly row: MonthRow }) {
+  const { done, target, evaluation, ok } = row.orders
+  const projected = evaluation.kind === 'projected'
+  return (
+    <>
+      <td class="num">{formatCount(target)}</td>
+      <td class="num">
+        {row.phase === 'future' ? (
+          ''
+        ) : (
+          <Cmp value={formatCount(done)} ok={projected ? null : ok} />
+        )}
+      </td>
+      <td class="num">
+        {projected ? (
+          <>
+            <Cmp value={formatCount(evaluation.value)} ok={ok} />
+            <span class="tag">{t.proj}</span>
+          </>
+        ) : (
+          ''
+        )}
+      </td>
+    </>
+  )
+}
+
 function PlanRow({ row }: { readonly row: MonthRow }) {
   const target = row.target!
   const future = row.phase === 'future'
@@ -60,6 +89,7 @@ function PlanRow({ row }: { readonly row: MonthRow }) {
       <td class="small">{future || !row.price ? '' : priceLabel(row.price)}</td>
       <td class="num">{future ? '' : formatUsd(row.realUsd)}</td>
       <td class="num">{future ? '' : formatPercent(row.shareOfMeta)}</td>
+      <OrderCells row={row} />
       <td class="num">
         {future ? (
           formatDecimal(target.completedPerDay)
@@ -144,6 +174,9 @@ export function MonthTable({
               <td class="num">{formatSats(base.devFeeSats)}</td>
               <td class="small">{priceLabel({ usd: ref, source: 'reference' })}</td>
               <td class="num">{formatUsd(satsToUsd(base.devFeeSats, ref))}</td>
+              <td class="num">—</td>
+              <td class="num">{formatCount(base.completedPerMonth)}</td>
+              <td class="num">{formatCount(base.completedPerMonth)}</td>
               <td class="num">—</td>
               <td class="num">{formatDecimal(base.completedPerDay)}</td>
               <td class="num">{formatPercent(base.completionRate)}</td>

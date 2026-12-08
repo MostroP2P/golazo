@@ -10,6 +10,8 @@ export type PlanMonth = {
   readonly month: string
   readonly metaSats: number
   readonly pisoSats: number
+  /** Completed orders the plan expects in the month (the plan document's table). */
+  readonly completedPerMonth: number
   readonly completedPerDay: number
   readonly completionRate: number
   readonly ticketSats: number
@@ -21,6 +23,7 @@ export type PlanMonth = {
 export type PlanBase = {
   readonly period: { readonly from: string; readonly until: string }
   readonly devFeeSats: number
+  readonly completedPerMonth: number
   readonly completedPerDay: number
   readonly completionRate: number
   readonly ticketSats: number
