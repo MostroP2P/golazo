@@ -79,20 +79,20 @@ The team reviews progress on the first Monday of each month. Two consecutive mon
 
 These are all the targets Golazo compares against. The USD columns are **not stored**: they are computed as `sats × 59,665 ÷ 100,000,000` and displayed rounded to the nearest integer.
 
-| Plan month | Month (UTC) | Dev fee target (sats) | Target (ref. USD) | Dev fee floor (sats) | Floor (ref. USD) | Completed orders per day | Completion rate | Average ticket (sats) | Orders created per month | Active nodes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2026-12 | 360,000 | 215 | 340,000 | 203 | 50 | 21.9% | 123,000 | 6,860 | 11 |
-| 2 | 2027-01 | 436,000 | 260 | 388,000 | 231 | 59 | 22.9% | 127,000 | 7,730 | 11 |
-| 3 | 2027-02 | 528,000 | 315 | 444,000 | 265 | 69 | 23.9% | 130,000 | 8,720 | 12 |
-| 4 | 2027-03 | 640,000 | 382 | 508,000 | 303 | 82 | 24.9% | 134,000 | 9,820 | 13 |
-| 5 | 2027-04 | 775,000 | 462 | 581,000 | 347 | 96 | 26.0% | 138,000 | 11,070 | 13 |
-| 6 | 2027-05 | 939,000 | 560 | 664,000 | 396 | 113 | 27.1% | 143,000 | 12,480 | 14 |
-| 7 | 2027-06 | 1,138,000 | 679 | 759,000 | 453 | 133 | 28.3% | 147,000 | 14,060 | 15 |
-| 8 | 2027-07 | 1,379,000 | 823 | 868,000 | 518 | 156 | 29.5% | 151,000 | 15,850 | 16 |
-| 9 | 2027-08 | 1,670,000 | 996 | 993,000 | 592 | 183 | 30.8% | 156,000 | 17,860 | 17 |
-| 10 | 2027-09 | 2,023,000 | 1,207 | 1,136,000 | 678 | 216 | 32.1% | 161,000 | 20,130 | 18 |
-| 11 | 2027-10 | 2,451,000 | 1,462 | 1,299,000 | 775 | 254 | 33.5% | 166,000 | 22,690 | 19 |
-| 12 | 2027-11 | 2,970,000 | 1,772 | 1,485,000 | 886 | 298 | 35.0% | 170,000 | 25,570 | 20 |
+| Plan month | Month (UTC) | Dev fee target (sats) | Target (ref. USD) | Dev fee floor (sats) | Floor (ref. USD) | Completed orders per month | Completed orders per day | Completion rate | Average ticket (sats) | Orders created per month | Active nodes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12 | 360,000 | 215 | 340,000 | 203 | 1,504 | 50 | 21.9% | 123,000 | 6,860 | 11 |
+| 2 | 2027-01 | 436,000 | 260 | 388,000 | 231 | 1,768 | 59 | 22.9% | 127,000 | 7,730 | 11 |
+| 3 | 2027-02 | 528,000 | 315 | 444,000 | 265 | 2,080 | 69 | 23.9% | 130,000 | 8,720 | 12 |
+| 4 | 2027-03 | 640,000 | 382 | 508,000 | 303 | 2,446 | 82 | 24.9% | 134,000 | 9,820 | 13 |
+| 5 | 2027-04 | 775,000 | 462 | 581,000 | 347 | 2,876 | 96 | 26.0% | 138,000 | 11,070 | 13 |
+| 6 | 2027-05 | 939,000 | 560 | 664,000 | 396 | 3,383 | 113 | 27.1% | 143,000 | 12,480 | 14 |
+| 7 | 2027-06 | 1,138,000 | 679 | 759,000 | 453 | 3,978 | 133 | 28.3% | 147,000 | 14,060 | 15 |
+| 8 | 2027-07 | 1,379,000 | 823 | 868,000 | 518 | 4,678 | 156 | 29.5% | 151,000 | 15,850 | 16 |
+| 9 | 2027-08 | 1,670,000 | 996 | 993,000 | 592 | 5,502 | 183 | 30.8% | 156,000 | 17,860 | 17 |
+| 10 | 2027-09 | 2,023,000 | 1,207 | 1,136,000 | 678 | 6,471 | 216 | 32.1% | 161,000 | 20,130 | 18 |
+| 11 | 2027-10 | 2,451,000 | 1,462 | 1,299,000 | 775 | 7,610 | 254 | 33.5% | 166,000 | 22,690 | 19 |
+| 12 | 2027-11 | 2,970,000 | 1,772 | 1,485,000 | 886 | 8,950 | 298 | 35.0% | 170,000 | 25,570 | 20 |
 
 Months 3, 6, 9 and 12 are quarter closes (section 1.5). The sum of the 12 monthly targets is 15,309,000 sats: that is the cumulative target for the year.
 
@@ -105,23 +105,23 @@ The `config/plan-2027.json` file MUST have exactly this shape and these values. 
   "referencePriceUsd": 59665,
   "base": {
     "period": { "from": "2026-09-01", "until": "2026-11-25" },
-    "devFeeSats": 297000, "completedPerDay": 43, "completionRate": 0.21,
+    "devFeeSats": 297000, "completedPerMonth": 1278, "completedPerDay": 43, "completionRate": 0.21,
     "ticketSats": 119346, "createdPerMonth": 6088, "activeNodes": 10
   },
   "history": ["2026-09", "2026-10", "2026-11"],
   "months": [
-    { "n": 1,  "month": "2026-12", "metaSats": 360000,  "pisoSats": 340000,  "completedPerDay": 50,  "completionRate": 0.219, "ticketSats": 123000, "createdPerMonth": 6860,  "activeNodes": 11 },
-    { "n": 2,  "month": "2027-01", "metaSats": 436000,  "pisoSats": 388000,  "completedPerDay": 59,  "completionRate": 0.229, "ticketSats": 127000, "createdPerMonth": 7730,  "activeNodes": 11 },
-    { "n": 3,  "month": "2027-02", "metaSats": 528000,  "pisoSats": 444000,  "completedPerDay": 69,  "completionRate": 0.239, "ticketSats": 130000, "createdPerMonth": 8720,  "activeNodes": 12, "quarterClose": "T1" },
-    { "n": 4,  "month": "2027-03", "metaSats": 640000,  "pisoSats": 508000,  "completedPerDay": 82,  "completionRate": 0.249, "ticketSats": 134000, "createdPerMonth": 9820,  "activeNodes": 13 },
-    { "n": 5,  "month": "2027-04", "metaSats": 775000,  "pisoSats": 581000,  "completedPerDay": 96,  "completionRate": 0.260, "ticketSats": 138000, "createdPerMonth": 11070, "activeNodes": 13 },
-    { "n": 6,  "month": "2027-05", "metaSats": 939000,  "pisoSats": 664000,  "completedPerDay": 113, "completionRate": 0.271, "ticketSats": 143000, "createdPerMonth": 12480, "activeNodes": 14, "quarterClose": "T2" },
-    { "n": 7,  "month": "2027-06", "metaSats": 1138000, "pisoSats": 759000,  "completedPerDay": 133, "completionRate": 0.283, "ticketSats": 147000, "createdPerMonth": 14060, "activeNodes": 15 },
-    { "n": 8,  "month": "2027-07", "metaSats": 1379000, "pisoSats": 868000,  "completedPerDay": 156, "completionRate": 0.295, "ticketSats": 151000, "createdPerMonth": 15850, "activeNodes": 16 },
-    { "n": 9,  "month": "2027-08", "metaSats": 1670000, "pisoSats": 993000,  "completedPerDay": 183, "completionRate": 0.308, "ticketSats": 156000, "createdPerMonth": 17860, "activeNodes": 17, "quarterClose": "T3" },
-    { "n": 10, "month": "2027-09", "metaSats": 2023000, "pisoSats": 1136000, "completedPerDay": 216, "completionRate": 0.321, "ticketSats": 161000, "createdPerMonth": 20130, "activeNodes": 18 },
-    { "n": 11, "month": "2027-10", "metaSats": 2451000, "pisoSats": 1299000, "completedPerDay": 254, "completionRate": 0.335, "ticketSats": 166000, "createdPerMonth": 22690, "activeNodes": 19 },
-    { "n": 12, "month": "2027-11", "metaSats": 2970000, "pisoSats": 1485000, "completedPerDay": 298, "completionRate": 0.350, "ticketSats": 170000, "createdPerMonth": 25570, "activeNodes": 20, "quarterClose": "T4" }
+    { "n": 1,  "month": "2026-12", "metaSats": 360000,  "pisoSats": 340000,  "completedPerMonth": 1504, "completedPerDay": 50,  "completionRate": 0.219, "ticketSats": 123000, "createdPerMonth": 6860,  "activeNodes": 11 },
+    { "n": 2,  "month": "2027-01", "metaSats": 436000,  "pisoSats": 388000,  "completedPerMonth": 1768, "completedPerDay": 59,  "completionRate": 0.229, "ticketSats": 127000, "createdPerMonth": 7730,  "activeNodes": 11 },
+    { "n": 3,  "month": "2027-02", "metaSats": 528000,  "pisoSats": 444000,  "completedPerMonth": 2080, "completedPerDay": 69,  "completionRate": 0.239, "ticketSats": 130000, "createdPerMonth": 8720,  "activeNodes": 12, "quarterClose": "T1" },
+    { "n": 4,  "month": "2027-03", "metaSats": 640000,  "pisoSats": 508000,  "completedPerMonth": 2446, "completedPerDay": 82,  "completionRate": 0.249, "ticketSats": 134000, "createdPerMonth": 9820,  "activeNodes": 13 },
+    { "n": 5,  "month": "2027-04", "metaSats": 775000,  "pisoSats": 581000,  "completedPerMonth": 2876, "completedPerDay": 96,  "completionRate": 0.260, "ticketSats": 138000, "createdPerMonth": 11070, "activeNodes": 13 },
+    { "n": 6,  "month": "2027-05", "metaSats": 939000,  "pisoSats": 664000,  "completedPerMonth": 3383, "completedPerDay": 113, "completionRate": 0.271, "ticketSats": 143000, "createdPerMonth": 12480, "activeNodes": 14, "quarterClose": "T2" },
+    { "n": 7,  "month": "2027-06", "metaSats": 1138000, "pisoSats": 759000,  "completedPerMonth": 3978, "completedPerDay": 133, "completionRate": 0.283, "ticketSats": 147000, "createdPerMonth": 14060, "activeNodes": 15 },
+    { "n": 8,  "month": "2027-07", "metaSats": 1379000, "pisoSats": 868000,  "completedPerMonth": 4678, "completedPerDay": 156, "completionRate": 0.295, "ticketSats": 151000, "createdPerMonth": 15850, "activeNodes": 16 },
+    { "n": 9,  "month": "2027-08", "metaSats": 1670000, "pisoSats": 993000,  "completedPerMonth": 5502, "completedPerDay": 183, "completionRate": 0.308, "ticketSats": 156000, "createdPerMonth": 17860, "activeNodes": 17, "quarterClose": "T3" },
+    { "n": 10, "month": "2027-09", "metaSats": 2023000, "pisoSats": 1136000, "completedPerMonth": 6471, "completedPerDay": 216, "completionRate": 0.321, "ticketSats": 161000, "createdPerMonth": 20130, "activeNodes": 18 },
+    { "n": 11, "month": "2027-10", "metaSats": 2451000, "pisoSats": 1299000, "completedPerMonth": 7610, "completedPerDay": 254, "completionRate": 0.335, "ticketSats": 166000, "createdPerMonth": 22690, "activeNodes": 19 },
+    { "n": 12, "month": "2027-11", "metaSats": 2970000, "pisoSats": 1485000, "completedPerMonth": 8950, "completedPerDay": 298, "completionRate": 0.350, "ticketSats": 170000, "createdPerMonth": 25570, "activeNodes": 20, "quarterClose": "T4" }
   ],
   "monthlyPriceUsd": {}
 }
@@ -343,13 +343,17 @@ All of them are "more is better": they are on target if `value ≥ target for th
 
 | Metric | Formula | Closed month | Month in progress |
 | --- | --- | --- | --- |
+| Completed orders in the month | `completed` | the month's total | so far |
+| Projected completed orders | `completed × diasMes / días` | — (the total is the result) | `días = diasTranscurridos`, as V in 5.2; none before day 3 |
 | Completed orders per day | `completed / días` | `días = diasMes` | `días = diasTranscurridos` |
 | Completion rate | `completed / created` | same | same (absent if `created = 0`) |
 | Average ticket | `ticket_avg` from `series:volume:monthly` | same | same |
 | Average ticket in USD | `ticket_avg × P(m) / 1e8` | same | same |
 | Active nodes | `summary.active_instances` from `summary:30d` | no historical data ("—") | current value |
 
-Real example (November 2026, in progress): `1,461 / 26.776 = 54.6` orders per day; `1,461 / 6,525 = 22.4%`.
+The month's completed orders are compared with `completedPerMonth`, the plan's expected count (the base month: 1,278): the projection for the month in progress, the total for a closed one. That count comes from the plan document's own table, not from `completedPerDay × diasMes`.
+
+Real example (November 2026, in progress): `1,461 × 30 / 26.776 = 1,637` projected completed orders against the base's 1,278; `1,461 / 26.776 = 54.6` orders per day; `1,461 / 6,525 = 22.4%`.
 
 **Why orders do not complete.** Under the completion rate, two supporting lines read bestiario's split of the month's canceled orders by the leg that closed them (bestiario#106): _untaken_ ("No tomadas"), `untaken` — published and canceled or expired with nobody taking them, a taker who walked away counting as no take — and _not completed_ ("No completadas"), `not_completed` — taken, and canceled before they succeeded. Each is written as its count and its share, `untaken_rate` and `not_completed_rate`. Those shares are bestiario's own, over the orders that **closed** in the month (completed + canceled), not over the orders created that Golazo's completion rate divides by, so they are labelled "of closed orders" ("de las cerradas") and never presented as parts of the rate above them. They carry no target and no light: they say which half of the conversion lever is failing — the book (nobody takes) or the trade (taken, then lost). The lines appear only when both counts are published for the month; a series from before bestiario signed them adds nothing, never a zero.
 
@@ -413,7 +417,7 @@ Golazo answers four questions in under 10 seconds: **Are we green, yellow or red
 4. **Four indicators** (5.7): value, target for the month, final target and "On target" or "Below" ("Por debajo") as text. The completion rate also lists its untaken and not-completed orders when published (5.7).
 5. **Annual chart.** Dev fee bars per month from September 2026; the bar for the month in progress shows the accumulated amount in the "actual" color and the projection above it in a light tone; target line (12 points, with the quarter closes larger) and dotted floor line, both starting at the 297,000-sats base; a "plan starts · Dec 1" ("inicio del plan · 1 dic") mark on the line between November and December, labelled to its left, and a "today" ("hoy") mark at the archive's position within the month in progress (`diasTranscurridos / diasMes` of the month's width), labelled to its right and lower, so the two never read as one phrase. Axis starts at zero. Every bar and point has a tooltip with the exact value.
 6. **Current month pace.** Dev fee accumulated day by day (from `series:dev-fees:daily:<mes>`) against the prorated target line `metaSats × day / diasMes` and the floor line.
-7. **Month-by-month table.** Columns: month, target (sats), target (ref. USD), floor (sats), actual (sats, with "proj." ("proy.") if it is the month in progress), price used, actual (USD), % of target, orders per day vs target, completion rate vs target, ticket vs target, state. The month in progress row is highlighted. Future months show only the targets.
+7. **Month-by-month table.** Columns: month, target (sats), target (ref. USD), floor (sats), actual (sats, with "proj." ("proy.") if it is the month in progress), price used, actual (USD), % of target, completed orders the plan expects for the month, completed orders so far (the month's total once closed), projected completed orders (month in progress only, with "proj."), orders per day vs target, completion rate vs target, ticket vs target, state. The month in progress row is highlighted. Future months show only the targets.
 8. **Quarter closes.** Four marks with their state.
 9. **Footer.** "Figures signed by bestiario and verified in this browser. A signature proves who published the figure, not that it is correct." ("Cifras firmadas por bestiario y verificadas en este navegador. Una firma prueba quién publicó la cifra, no que sea correcta.") and a link to the plan.
 

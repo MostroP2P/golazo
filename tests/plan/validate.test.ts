@@ -112,6 +112,24 @@ describe('validatePlan', () => {
     )
   })
 
+  test('requires the completed orders the plan expects each month and in the base', () => {
+    // Arrange
+    const raw = rawPlan()
+    delete raw.months[0]!['completedPerMonth']
+    raw.base['completedPerMonth'] = 0
+
+    // Act
+    const errors = errorsOf(raw)
+
+    // Assert
+    expect(errors).toEqual(
+      expect.arrayContaining([
+        'months[0].completedPerMonth: positive number',
+        'base.completedPerMonth: positive number',
+      ]),
+    )
+  })
+
   test('refuses a month that is not an object', () => {
     const raw = rawPlan()
     raw.months[0] = 'diciembre' as never
