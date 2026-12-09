@@ -166,6 +166,8 @@ export type OrdersCount = {
   readonly evaluation: Evaluation
   /** The projection (or the closed total) against the target. */
   readonly ok: boolean | null
+  /** The count behind `done`, kept so a blocked document can say why. */
+  readonly datum: Datum
 }
 
 function lever(datum: Datum, value: number | null, target: number | null): Lever {
@@ -194,6 +196,7 @@ function levers(input: BoardInput, month: string, targets: Targets) {
       target: targets.completedPerMonth,
       evaluation: ordersEvaluation,
       ok: onTarget(judged(ordersEvaluation), targets.completedPerMonth),
+      datum: completed,
     },
     perDay: lever(
       completed,

@@ -16,6 +16,7 @@ import { valueOf } from '~/model/source'
 import { satsToUsd } from '~/model/status'
 import { LightBadge } from './LightBadge'
 import { priceLabel } from './price'
+import { problemText } from './Problem'
 
 function Cmp({ value, ok }: { readonly value: string; readonly ok: boolean | null }) {
   return <span class={ok === null ? '' : ok ? 'cmp-ok' : 'cmp-bad'}>{value}</span>
@@ -47,14 +48,20 @@ function realCell(row: MonthRow) {
 
 /** Expected, so far and projected completed orders (SPEC 5.7). */
 function OrderCells({ row }: { readonly row: MonthRow }) {
-  const { done, target, evaluation, ok } = row.orders
+  const { done, target, evaluation, ok, datum } = row.orders
   const projected = evaluation.kind === 'projected'
+  // A document that failed its proof says which check failed (SPEC 6.3); an
+  // unpublished one stays plain absence.
+  const unverified =
+    datum.kind === 'blocked' && datum.status === 'unverified' ? problemText(datum) : null
   return (
     <>
       <td class="num">{formatCount(target)}</td>
       <td class="num">
         {row.phase === 'future' ? (
           ''
+        ) : unverified ? (
+          <span class="small">{unverified}</span>
         ) : (
           <Cmp value={formatCount(done)} ok={projected ? null : ok} />
         )}
